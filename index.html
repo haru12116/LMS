@@ -1,67 +1,241 @@
 ﻿<!DOCTYPE html>
-
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="ja">
 <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8">
     <title>LMS</title>
-    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
+
     <h1>LMSリンク</h1>
-    <table>
-        <tr height="100px">
-            <th width="100px"></th>
-            <th width="300px">月</th>
-            <th width="300px">火</th>
-            <th width="300px">水</th>
-            <th width="300px">木</th>
-            <th width="300px">金</th>
-        </tr>
 
-        <tr height="150px">
-            <th class="getu">1</th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26015220015000&systemType=1" target="blank">物質化学概論A</a></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243009000&systemType=1" target="blank">論理回路A</a></th>
-            <th></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243001000&systemType=1" target="blank">アルゴリズムとデータ構造A</a></th>
-            <th></th>
-        </tr>
+    <select id="tableSelector">
+        <option value="Q1Table">Q1</option>
+        <option value="Q2Table">Q2</option>
+        <option value="Q3Table">Q3</option>
+        <option value="Q4Table">Q4</option>
+    </select>
+    <br /><br />
+    <div id="tableContainer"></div>
 
-        <tr height="150px">
-            <th>2</th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035223002000&systemType=1" target="blank">ベクトル解析及び演習</a></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26015243003200&systemType=1" target="blank">Cプログラミング演習A</a></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243141000&systemType=1" target="blank">量子情報基礎A</a></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243011000&systemType=1" target="blank">情報ネットワークA</a></th>
-            <th></th>
-        </tr>
+    <script>
+        // --- 各クォーターのテーブルデータ ---
 
-        <tr height="150px">
-            <th>3</th>
-            <th></th>
-            <th></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035220205200&systemType=1" target="blank">計算機リテラシーA</a></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035223001000&systemType=1" target="blank">フーリエ解析及び演習</a></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26010075213070&systemType=1" target="blank">物理学実験</a></th>
-        </tr>
+        // Q1: 既存のデータ
+        const Q1Table = `
+            <table>
+                <tr height="100px">
+                    <th width="100px"></th>
+                    <th width="300px">月</th><th width="300px">火</th><th width="300px">水</th><th width="300px">木</th><th width="300px">金</th>
+                </tr>
+                <tr height="150px">
+                    <th class="getu">1</th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26015220015000&systemType=1" target="_blank">物質化学概論A</a></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243009000&systemType=1" target="_blank">論理回路A</a></th>
+                    <th></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243001000&systemType=1" target="_blank">アルゴリズムとデータ構造A</a></th>
+                    <th></th>
+                </tr>
+                <tr height="150px">
+                    <th>2</th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035223002000&systemType=1" target="_blank">ベクトル解析及び演習</a></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26015243003200&systemType=1" target="_blank">Cプログラミング演習A</a></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243141000&systemType=1" target="_blank">量子情報基礎A</a></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243011000&systemType=1" target="_blank">情報ネットワークA</a></th>
+                    <th></th>
+                </tr>
+                <tr height="150px">
+                    <th>3</th>
+                    <th></th><th></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035220205200&systemType=1" target="_blank">計算機リテラシーA</a></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035223001000&systemType=1" target="_blank">フーリエ解析及び演習</a></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26010075213070&systemType=1" target="_blank">物理学実験</a></th>
+                </tr>
+                <tr height="150px">
+                    <th>4</th>
+                    <th></th><th></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243091000&systemType=1" target="_blank">情報基礎A</a></th>
+                    <th></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26010075213070&systemType=1" target="_blank">物理学実験</a></th>
+                </tr>
+                <tr height="150px">
+                    <th>5</th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26010074G00130&systemType=1" target="_blank">AI入門</a></th>
+                    <th></th><th></th><th></th>
+                    <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26010075213070&systemType=1" target="_blank">物理学実験</a></th>
+                </tr>
+            </table>
+            `;
 
-        <tr height="150px">
-            <th>4</th>
-            <th></th>
-            <th></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26035243091000&systemType=1" target="blank">情報基礎A</a></th>
-            <th></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26010075213070&systemType=1" target="blank">物理学実験</a></th>
-        </tr>
+        // Q2: 空の構造
+        const Q2Table = `
+            <table>
+                <tr height="100px">
+                    <th width="100px"></th>
+                    <th width="300px">月</th><th width="300px">火</th><th width="300px">水</th><th width="300px">木</th><th width="300px">金</th>
+                </tr>
+                <tr height="150px">
+                    <th class="getu">1</th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                </tr>
+                <tr height="150px">
+                    <th>2</th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                </tr>
+                <tr height="150px">
+                    <th>3</th>
+                    <th></th><th></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                </tr>
+                <tr height="150px">
+                    <th>4</th>
+                    <th></th><th></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                    <th><a href="" target="_blank"></a></th>
+                </tr>
+                <tr height="150px">
+                    <th>5</th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th><th></th><th></th>
+                    <th><a href="" target="_blank"></a></th>
+                </tr>
+            </table>
+            `;
 
-        <tr height="150px">
-            <th>5</th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26010074G00130&systemType=1" target="blank">AI入門</a></th>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th><a href="https://acanthus.cis.kanazawa-u.ac.jp/base/lms-course/sso-link/?courseId=26010075213070&systemType=1" target="blank">物理学実験</a></th>
-        </tr>
-    </table>
+        // Q3: 空の構造
+        const Q3Table = `
+            <table>
+                <tr height="100px">
+                    <th width="100px"></th>
+                    <th width="300px">月</th><th width="300px">火</th><th width="300px">水</th><th width="300px">木</th><th width="300px">金</th>
+                </tr>
+                <tr height="150px">
+                    <th class="getu">1</th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                </tr>
+                <tr height="150px">
+                    <th>2</th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                </tr>
+                <tr height="150px">
+                    <th>3</th>
+                    <th></th><th></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                </tr>
+                <tr height="150px">
+                    <th>4</th>
+                    <th></th><th></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                    <th><a href="" target="_blank"></a></th>
+                </tr>
+                <tr height="150px">
+                    <th>5</th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th><th></th><th></th>
+                    <th><a href="" target="_blank"></a></th>
+                </tr>
+            </table>
+            `;
+
+        // Q4: 空の構造
+        const Q4Table = `
+            <table>
+                <tr height="100px">
+                    <th width="100px"></th>
+                    <th width="300px">月</th><th width="300px">火</th><th width="300px">水</th><th width="300px">木</th><th width="300px">金</th>
+                </tr>
+                <tr height="150px">
+                    <th class="getu">1</th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                </tr>
+                <tr height="150px">
+                    <th>2</th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                </tr>
+                <tr height="150px">
+                    <th>3</th>
+                    <th></th><th></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th><a href="" target="_blank"></a></th>
+                </tr>
+                <tr height="150px">
+                    <th>4</th>
+                    <th></th><th></th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th>
+                    <th><a href="" target="_blank"></a></th>
+                </tr>
+                <tr height="150px">
+                    <th>5</th>
+                    <th><a href="" target="_blank"></a></th>
+                    <th></th><th></th><th></th>
+                    <th><a href="" target="_blank"></a></th>
+                </tr>
+            </table>
+            `;
+
+        // --- 処理 ---
+        const tableSelector = document.getElementById("tableSelector");
+        const tableContainer = document.getElementById("tableContainer");
+
+        function updateTable() {
+            const value = tableSelector.value;
+
+            if (value === "Q1Table") {
+                tableContainer.innerHTML = Q1Table;
+            } else if (value === "Q2Table") {
+                tableContainer.innerHTML = Q2Table;
+            } else if (value === "Q3Table") {
+                tableContainer.innerHTML = Q3Table;
+            } else if (value === "Q4Table") {
+                tableContainer.innerHTML = Q4Table;
+            }
+            // 選択状態を保存
+            localStorage.setItem('selectedQuarter', value);
+        }
+
+        // 初期化処理
+        window.onload = function () {
+            const savedValue = localStorage.getItem('selectedQuarter');
+            if (savedValue) {
+                tableSelector.value = savedValue;
+            }
+            updateTable();
+        };
+
+        tableSelector.addEventListener("change", updateTable);
+    </script>
+
 </body>
 </html>
